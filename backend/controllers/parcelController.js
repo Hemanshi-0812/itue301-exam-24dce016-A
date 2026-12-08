@@ -4,7 +4,7 @@ const Hub = require("../models/Hub");
 const Parcel = require("../models/Parcel");
 const parcelEvents = require("../events/parcelEvents");
 
-const statusFlow = ["booked", "in-transit", "out-for-delivery", "delivered"];
+const FLOW = ["booked", "in-transit", "out-for-delivery", "delivered"];
 
 exports.createParcel = async (req, res) => {
   const { originHubId, destinationCity, weightKg, serviceType } = req.body;
@@ -72,7 +72,7 @@ exports.cancelParcel = async (req, res) => {
 
 exports.updateParcelStatus = async (req, res) => {
   const { status } = req.body || {};
-  if (!status || !statusFlow.includes(status)) {
+  if (!status || !FLOW.includes(status)) {
     return res.status(400).json({ success: false, message: "Invalid parcel status" });
   }
 
@@ -81,8 +81,8 @@ exports.updateParcelStatus = async (req, res) => {
     return res.status(404).json({ success: false, message: "Parcel not found" });
   }
 
-  const currentIndex = statusFlow.indexOf(parcel.status);
-  const newIndex = statusFlow.indexOf(status);
+  const currentIndex = FLOW.indexOf(parcel.status);
+  const newIndex = FLOW.indexOf(status);
   if (currentIndex < 0 || newIndex !== currentIndex + 1) {
     return res.status(400).json({ success: false, message: "Parcel status must advance one step at a time" });
   }

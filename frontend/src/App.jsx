@@ -8,6 +8,7 @@ import LoginPage from "./pages/LoginPage";
 import MyParcelsPage from "./pages/MyParcelsPage";
 
 const AgentPanel = React.lazy(() => import("./pages/AgentPanel"));
+const AdminPanel = React.lazy(() => import("./pages/AdminPanel"));
 
 const App = () => (
   <BrowserRouter>
@@ -16,11 +17,11 @@ const App = () => (
       <Route path="/" element={<LoginPage />} />
       <Route
         path="/book"
-        element={<ProtectedRoute><BookParcelPage /></ProtectedRoute>}
+        element={<ProtectedRoute role="customer"><BookParcelPage /></ProtectedRoute>}
       />
       <Route
         path="/my-parcels"
-        element={<ProtectedRoute><MyParcelsPage /></ProtectedRoute>}
+        element={<ProtectedRoute role="customer"><MyParcelsPage /></ProtectedRoute>}
       />
       <Route
         path="/agent"
@@ -28,6 +29,16 @@ const App = () => (
           <ProtectedRoute role="agent">
             <Suspense fallback="Loading agent tools…">
               <AgentPanel />
+            </Suspense>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <Suspense fallback="Loading admin tools…">
+              <AdminPanel />
             </Suspense>
           </ProtectedRoute>
         }

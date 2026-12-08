@@ -10,6 +10,7 @@ const LoginPage = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -22,7 +23,7 @@ const LoginPage = () => {
       if (isRegistering) {
         await apiFetch("/auth/register", {
           method: "POST",
-          body: JSON.stringify({ name, email, password })
+          body: JSON.stringify({ name, email, password, phone })
         });
         setIsRegistering(false);
         setMessage("Account created. Please log in.");
@@ -35,7 +36,12 @@ const LoginPage = () => {
         body: JSON.stringify({ email, password })
       });
       login(data);
-      navigate(data.customer.role === "agent" ? "/agent" : "/book");
+      const destination = {
+        agent: "/agent",
+        admin: "/admin",
+        customer: "/book"
+      };
+      navigate(destination[data.customer.role] || "/");
     } catch (requestError) {
       setError(requestError.message || "Unable to complete the request.");
     }
@@ -50,6 +56,16 @@ const LoginPage = () => {
             <label>
               Name
               <input value={name} onChange={(event) => setName(event.target.value)} required />
+            </label>
+          )}
+          {isRegistering && (
+            <label>
+              Phone (optional)
+              <input
+                type="tel"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+              />
             </label>
           )}
           <label>
@@ -72,6 +88,9 @@ const LoginPage = () => {
           </label>
           <button className="button" type="submit">{isRegistering ? "Register" : "Login"}</button>
         </form>
+        {isRegistering && (
+          <p>Agent and admin accounts are created by an administrator.</p>
+        )}
         {message && <p className="success">{message}</p>}
         {error && <p className="error">{error}</p>}
         <button

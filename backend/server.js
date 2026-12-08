@@ -5,6 +5,7 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const requestLogger = require("./middleware/requestLogger");
 const authRoutes = require("./routes/authRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 const hubRoutes = require("./routes/hubRoutes");
 const parcelRoutes = require("./routes/parcelRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
@@ -24,6 +25,7 @@ app.get("/api/v1/test", (req, res) => {
   res.status(200).json({ success: true, message: "SwiftParcel API is running" });
 });
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/hubs", hubRoutes);
 app.use("/api/v1/parcels", parcelRoutes);
 app.use(notFound);

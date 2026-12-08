@@ -6,6 +6,6 @@ const { authorize } = require("../middleware/authorize");
 const router = express.Router();
 
 router.get("/", getHubs);
-router.patch("/:id", authGuard, authorize("agent"), toggleHub);
+router.patch("/:id", authGuard, authorize("agent", "admin"), toggleHub);
 
 module.exports = router;

@@ -9,7 +9,12 @@ const ProtectedRoute = ({ children, role: requiredRole }) => {
   }
 
   if (requiredRole && role !== requiredRole) {
-    return <Navigate to="/my-parcels" />;
+    const destinations = {
+      agent: "/agent",
+      admin: "/admin",
+      customer: "/my-parcels"
+    };
+    return <Navigate to={destinations[role] || "/"} replace />;
   }
 
   return children;

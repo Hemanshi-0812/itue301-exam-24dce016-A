@@ -1,4 +1,6 @@
 const mongoose = require("mongoose");
+const Customer = require("../models/Customer");
+const Parcel = require("../models/Parcel");
 
 const connectDB = async () => {
   try {
@@ -9,6 +11,12 @@ const connectDB = async () => {
     await mongoose.connect(process.env.MONGO_URI);
 
     console.log("MongoDB Connected Successfully");
+    try {
+      await Promise.all([Customer.syncIndexes(), Parcel.syncIndexes()]);
+      console.log("Customer and Parcel indexes synchronized");
+    } catch (error) {
+      console.warn("Index synchronization warning:", error.message);
+    }
   } catch (error) {
     console.error("MongoDB Connection Failed:", error.message);
     process.exit(1);

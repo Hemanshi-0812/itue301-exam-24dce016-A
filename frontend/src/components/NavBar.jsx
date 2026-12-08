@@ -9,10 +9,15 @@ const NavBar = () => {
     logout();
     navigate("/");
   };
+  const homePath = {
+    agent: "/agent",
+    admin: "/admin",
+    customer: "/book"
+  }[role] || "/";
 
   return (
     <header className="navbar">
-      <Link className="brand" to={token ? (role === "agent" ? "/agent" : "/book") : "/"}>
+      <Link className="brand" to={token ? homePath : "/"}>
         <span className="brand-mark">S</span>
         <span>SwiftParcel</span>
       </Link>
@@ -22,6 +27,7 @@ const NavBar = () => {
           <Link to="/my-parcels">My parcels</Link>
         </>}
         {token && role === "agent" && <Link to="/agent">Agent tools</Link>}
+        {token && role === "admin" && <Link to="/admin">Admin tools</Link>}
       </nav>
       <div className="nav-account">
         {token ? (

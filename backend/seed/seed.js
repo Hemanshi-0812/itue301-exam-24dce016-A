@@ -11,11 +11,12 @@ const seed = async () => {
   try {
     await Hub.deleteMany({});
     await Customer.deleteMany({
-      email: { $in: ["agent@swiftparcel.com", "customer@swiftparcel.com"] }
+      email: { $in: ["agent@swiftparcel.com", "admin@swiftparcel.com", "customer@swiftparcel.com"] }
     });
 
-    const [agentPassword, customerPassword] = await Promise.all([
+    const [agentPassword, adminPassword, customerPassword] = await Promise.all([
       bcrypt.hash("Agent@123", 10),
+      bcrypt.hash("Admin@123", 10),
       bcrypt.hash("Customer@123", 10)
     ]);
 
@@ -32,6 +33,12 @@ const seed = async () => {
         role: "agent"
       },
       {
+        name: "SwiftParcel Admin",
+        email: "admin@swiftparcel.com",
+        password: adminPassword,
+        role: "admin"
+      },
+      {
         name: "Demo Customer",
         email: "customer@swiftparcel.com",
         password: customerPassword,
@@ -41,6 +48,7 @@ const seed = async () => {
 
     console.log("Seed data created.");
     console.log("Agent: agent@swiftparcel.com / Agent@123");
+    console.log("Admin: admin@swiftparcel.com / Admin@123");
     console.log("Demo customer: customer@swiftparcel.com / Customer@123");
   } finally {
     const mongoose = require("mongoose");

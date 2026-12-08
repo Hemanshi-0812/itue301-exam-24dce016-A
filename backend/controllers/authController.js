@@ -5,9 +5,14 @@ const Customer = require("../models/Customer");
 exports.register = async (req, res) => {
   const { name, email, password, phone } = req.body || {};
   const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+  const normalizedPhone = typeof phone === "string" ? phone.trim() : phone;
 
   if (typeof name !== "string" || !name.trim() || !normalizedEmail || typeof password !== "string" || !password) {
     return res.status(400).json({ success: false, message: "Name, email, and password are required" });
+  }
+  if (normalizedPhone !== undefined && normalizedPhone !== null && normalizedPhone !== ""
+    && (typeof normalizedPhone !== "string" || !/^\d{10}$/.test(normalizedPhone))) {
+    return res.status(400).json({ success: false, message: "Phone must be a 10-digit number" });
   }
 
   const existingCustomer = await Customer.exists({ email: normalizedEmail });
@@ -20,7 +25,7 @@ exports.register = async (req, res) => {
     name: name.trim(),
     email: normalizedEmail,
     password: passwordHash,
-    phone,
+    phone: normalizedPhone || undefined,
     role: "customer"
   });
 
