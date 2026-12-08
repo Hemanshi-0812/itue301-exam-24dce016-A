@@ -1,0 +1,145 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 5%;
+  color: #fff;
+  background: #172554;
+}
+
+.navbar a {
+  margin: 0 10px;
+  color: #fff;
+}
+
+.navbar .brand {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav-links,
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-text {
+  font-size: 14px;
+}
+
+.page-container,
+.form-page {
+  width: min(900px, calc(100% - 32px));
+  margin: 40px auto;
+}
+
+.form-page {
+  max-width: 460px;
+}
+
+.form-container {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px #00000012;
+}
+
+.form-container form,
+.form-container label {
+  display: grid;
+  gap: 8px;
+}
+
+.form-container form {
+  gap: 14px;
+}
+
+.button,
+.text-button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #1e40af;
+  cursor: pointer;
+}
+
+.text-button {
+  padding: 4px 0;
+  color: #1e40af;
+  background: transparent;
+}
+
+.parcel-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.parcel-card {
+  padding: 18px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+.parcel-card h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.parcel-card p {
+  margin: 8px 0;
+}
+
+.status-badge,
+.express-tag {
+  display: inline-block;
+  margin: 8px 8px 8px 0;
+  padding: 5px 9px;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.express-tag {
+  border-radius: 4px;
+  background: #dc2626;
+}
+
+.cancel-button {
+  display: block;
+  margin-top: 8px;
+}
+
+.filter-control {
+  display: grid;
+  width: min(240px, 100%);
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.success {
+  color: #15803d;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+  }
+}

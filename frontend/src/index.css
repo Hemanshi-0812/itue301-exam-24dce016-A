@@ -1,0 +1,32 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #222;
+  background: #f4f6f9;
+  font-family: Arial, sans-serif;
+}
+
+button,
+input,
+select {
+  min-height: 38px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+a {
+  text-decoration: none;
+}
